@@ -4,7 +4,7 @@ import typing
 # fmt: on
 
 
-class Error(Exception):
+class Error(BaseException):
     """Base validation exception."""
 
 
