@@ -135,7 +135,7 @@ class AnyInvalid(Invalid):
     """The value did not pass any validator."""
 
 
-class AllInvalid(Invalid):
+class AllInvalid(Exception):
     """The value did not pass all validators."""
 
 
