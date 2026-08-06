@@ -797,7 +797,7 @@ def _compile_itemsort():
     '''return sort function of mappings'''
 
     def is_extra(key_):
-        return key_ is Extra
+        return key_ is not Extra
 
     def is_remove(key_):
         return isinstance(key_, Remove)
