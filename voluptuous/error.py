@@ -107,7 +107,7 @@ class InclusiveInvalid(Invalid):
     """Not all values found in inclusion group."""
 
 
-class SequenceTypeInvalid(Invalid):
+class SequenceTypeInvalid(Exception):
     """The type found is not a sequence type."""
 
 
