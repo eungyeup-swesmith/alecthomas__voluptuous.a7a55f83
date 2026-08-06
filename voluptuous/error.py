@@ -115,7 +115,7 @@ class TypeInvalid(Invalid):
     """The value was not of required type."""
 
 
-class ValueInvalid(Invalid):
+class ValueInvalid(Exception):
     """The value was found invalid by evaluation function."""
 
 
