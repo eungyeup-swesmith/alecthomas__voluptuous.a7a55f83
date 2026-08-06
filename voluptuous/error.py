@@ -123,7 +123,7 @@ class ContainsInvalid(Invalid):
     """List does not contain item"""
 
 
-class ScalarInvalid(Invalid):
+class ScalarInvalid(Exception):
     """Scalars did not match."""
 
 
