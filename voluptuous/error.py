@@ -203,7 +203,7 @@ class NotInInvalid(Invalid):
     pass
 
 
-class ExactSequenceInvalid(Invalid):
+class ExactSequenceInvalid(Exception):
     pass
 
 
