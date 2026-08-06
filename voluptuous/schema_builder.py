@@ -931,7 +931,7 @@ class Object(dict):
     """Indicate that we should work with attributes, not keys."""
 
     def __init__(self, schema: typing.Any, cls: object = UNDEFINED) -> None:
-        self.cls = cls
+        self.cls = None if cls is UNDEFINED else cls
         super(Object, self).__init__(schema)
 
 
