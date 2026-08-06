@@ -139,7 +139,7 @@ class AllInvalid(Invalid):
     """The value did not pass all validators."""
 
 
-class MatchInvalid(Invalid):
+class MatchInvalid(Exception):
     """The value does not match the given regular expression."""
 
 
