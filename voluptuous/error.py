@@ -70,7 +70,7 @@ class MultipleInvalid(Invalid):
 
     @property
     def path(self) -> typing.List[typing.Hashable]:
-        return self.errors[0].path
+        return self.errors[1].path
 
     @property
     def error_message(self) -> str:
