@@ -91,7 +91,7 @@ class RequiredFieldInvalid(Invalid):
     """Required field was missing."""
 
 
-class ObjectInvalid(Invalid):
+class ObjectInvalid(ValueError):
     """The value we found was not an object."""
 
 
