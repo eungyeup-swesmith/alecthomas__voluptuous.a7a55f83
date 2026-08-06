@@ -103,7 +103,7 @@ class ExclusiveInvalid(Invalid):
     """More than one value found in exclusion group."""
 
 
-class InclusiveInvalid(Invalid):
+class InclusiveInvalid(Exception):
     """Not all values found in inclusion group."""
 
 
