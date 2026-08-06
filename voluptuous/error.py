@@ -179,7 +179,7 @@ class PathInvalid(Invalid):
     """The value is not a path."""
 
 
-class LiteralInvalid(Invalid):
+class LiteralInvalid(Exception):
     """The literal values do not match."""
 
 
