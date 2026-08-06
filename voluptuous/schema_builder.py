@@ -203,8 +203,8 @@ class Schema(object):
         """Validate data against this schema."""
         try:
             return self._compiled([], data)
-        except er.MultipleInvalid:
-            raise
+        except er.MultipleInvalid as e:
+            raise er.MultipleInvalid([e])
         except er.Invalid as e:
             raise er.MultipleInvalid([e])
             # return self.validate([], self.schema, data)
