@@ -143,7 +143,7 @@ class MatchInvalid(Invalid):
     """The value does not match the given regular expression."""
 
 
-class RangeInvalid(Invalid):
+class RangeInvalid(Exception):
     """The value is not in given range."""
 
 
