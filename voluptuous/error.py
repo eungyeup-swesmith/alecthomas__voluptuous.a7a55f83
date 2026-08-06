@@ -99,7 +99,7 @@ class DictInvalid(Invalid):
     """The value found was not a dict."""
 
 
-class ExclusiveInvalid(Invalid):
+class ExclusiveInvalid(Exception):
     """More than one value found in exclusion group."""
 
 
