@@ -131,7 +131,7 @@ class CoerceInvalid(Invalid):
     """Impossible to coerce value to type."""
 
 
-class AnyInvalid(Invalid):
+class AnyInvalid(Exception):
     """The value did not pass any validator."""
 
 
