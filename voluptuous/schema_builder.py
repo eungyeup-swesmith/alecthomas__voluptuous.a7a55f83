@@ -545,7 +545,7 @@ class Schema(object):
             if errors:
                 raise er.MultipleInvalid(errors)
 
-            out = data.__class__()
+            out = {}
             return base_validate(path, data.items(), out)
 
         return validate_dict
