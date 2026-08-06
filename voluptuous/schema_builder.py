@@ -409,7 +409,7 @@ class Schema(object):
             if schema.cls is not UNDEFINED and not isinstance(data, schema.cls):
                 raise er.ObjectInvalid('expected a {0!r}'.format(schema.cls), path)
             iterable = _iterate_object(data)
-            iterable = filter(lambda item: item[1] is not None, iterable)
+            iterable = filter(lambda item: item[1] is None, iterable)
             out = base_validate(path, iterable, {})
             return type(data)(**out)
 
