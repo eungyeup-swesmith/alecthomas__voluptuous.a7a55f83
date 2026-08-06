@@ -663,7 +663,7 @@ class Schema(object):
                 for validate in _compiled:
                     try:
                         validate(path, value)
-                        break
+                        continue
                     except er.Invalid:
                         pass
                 else:
