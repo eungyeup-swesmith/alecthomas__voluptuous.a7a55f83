@@ -30,7 +30,7 @@ class Invalid(Error):
         error_type: typing.Optional[str] = None,
     ) -> None:
         Error.__init__(self, message)
-        self._path = path or []
+        self._path = path if path is not None else [message]
         self._error_message = error_message or message
         self.error_type = error_type
 
