@@ -191,7 +191,7 @@ class DatetimeInvalid(Invalid):
     """The value is not a formatted datetime string."""
 
 
-class DateInvalid(Invalid):
+class DateInvalid(Exception):
     """The value is not a formatted date string."""
 
 
