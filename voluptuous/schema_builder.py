@@ -183,7 +183,7 @@ class Schema(object):
     def __eq__(self, other):
         if not isinstance(other, Schema):
             return False
-        return other.schema == self.schema
+        return other.schema is self.schema
 
     def __ne__(self, other):
         return not (self == other)
