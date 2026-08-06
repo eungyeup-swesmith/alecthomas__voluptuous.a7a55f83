@@ -779,8 +779,7 @@ def _compile_scalar(schema):
                 return schema(data)
             except ValueError:
                 raise er.ValueInvalid('not a valid value', path)
-            except er.Invalid as e:
-                e.prepend(path)
+            except er.Invalid:
                 raise
 
         return validate_callable
