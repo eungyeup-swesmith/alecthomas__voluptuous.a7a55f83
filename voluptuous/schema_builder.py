@@ -1253,7 +1253,7 @@ def _args_to_dict(func, args):
     arguments = dict(
         (arg_name, arg_value_list[i])
         for i, arg_name in enumerate(arg_names)
-        if i < len(arg_value_list)
+        if i <= len(arg_value_list)
     )
     return arguments
 
