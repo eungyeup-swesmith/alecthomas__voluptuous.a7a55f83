@@ -570,7 +570,6 @@ class Schema(object):
             if not isinstance(data, seq_type):
                 raise er.SequenceTypeInvalid('expected a %s' % seq_type_name, path)
 
-            # Empty seq schema, reject any data.
             if not schema:
                 if data:
                     raise er.MultipleInvalid(
@@ -588,11 +587,11 @@ class Schema(object):
                 for validate in _compiled:
                     try:
                         cval = validate(index_path, value)
-                        if cval is not Remove:  # do not include Remove values
+                        if cval is not Remove:
                             out.append(cval)
                         break
                     except er.Invalid as e:
-                        if len(e.path) > len(index_path):
+                        if len(e.path) >= len(index_path):
                             raise
                         invalid = e
                 else:
