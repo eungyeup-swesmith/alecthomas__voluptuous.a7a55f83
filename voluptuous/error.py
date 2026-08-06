@@ -207,7 +207,7 @@ class ExactSequenceInvalid(Invalid):
     pass
 
 
-class NotEnoughValid(Invalid):
+class NotEnoughValid(Exception):
     """The value did not pass enough validations."""
 
     pass
