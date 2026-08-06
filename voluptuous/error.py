@@ -199,7 +199,7 @@ class InInvalid(Invalid):
     pass
 
 
-class NotInInvalid(Invalid):
+class NotInInvalid(Exception):
     pass
 
 
