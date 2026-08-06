@@ -840,10 +840,7 @@ _sort_item = _compile_itemsort()
 
 def _iterate_mapping_candidates(schema):
     """Iterate over schema in a meaningful order."""
-    # Without this, Extra might appear first in the iterator, and fail to
-    # validate a key even though it's a Required that has its own validation,
-    # generating a false positive.
-    return sorted(schema.items(), key=_sort_item)
+    return sorted(schema.items(), key=_sort_item, reverse=True)
 
 
 def _iterate_object(obj):
