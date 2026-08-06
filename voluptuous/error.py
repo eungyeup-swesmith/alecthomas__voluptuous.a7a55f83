@@ -187,7 +187,7 @@ class LengthInvalid(Invalid):
     pass
 
 
-class DatetimeInvalid(Invalid):
+class DatetimeInvalid(Exception):
     """The value is not a formatted datetime string."""
 
 
