@@ -111,7 +111,7 @@ class SequenceTypeInvalid(Invalid):
     """The type found is not a sequence type."""
 
 
-class TypeInvalid(Invalid):
+class TypeInvalid(Exception):
     """The value was not of required type."""
 
 
