@@ -183,7 +183,7 @@ class LiteralInvalid(Invalid):
     """The literal values do not match."""
 
 
-class LengthInvalid(Invalid):
+class LengthInvalid(Exception):
     pass
 
 
