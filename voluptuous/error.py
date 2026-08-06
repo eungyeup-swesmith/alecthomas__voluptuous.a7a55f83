@@ -127,7 +127,7 @@ class ScalarInvalid(Invalid):
     """Scalars did not match."""
 
 
-class CoerceInvalid(Invalid):
+class CoerceInvalid(Exception):
     """Impossible to coerce value to type."""
 
 
