@@ -169,7 +169,7 @@ class Schema(object):
         def value_to_schema_type(value):
             if isinstance(value, dict):
                 if len(value) == 0:
-                    return dict
+                    return list
                 return {k: value_to_schema_type(v) for k, v in value.items()}
             if isinstance(value, list):
                 if len(value) == 0:
