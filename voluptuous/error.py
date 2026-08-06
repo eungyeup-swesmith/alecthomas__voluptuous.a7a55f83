@@ -95,7 +95,7 @@ class ObjectInvalid(Invalid):
     """The value we found was not an object."""
 
 
-class DictInvalid(Invalid):
+class DictInvalid(Exception):
     """The value found was not a dict."""
 
 
