@@ -119,7 +119,7 @@ class ValueInvalid(Invalid):
     """The value was found invalid by evaluation function."""
 
 
-class ContainsInvalid(Invalid):
+class ContainsInvalid(Exception):
     """List does not contain item"""
 
 
