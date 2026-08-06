@@ -62,7 +62,7 @@ class MultipleInvalid(Invalid):
         self.errors = errors[:] if errors else []
 
     def __repr__(self) -> str:
-        return 'MultipleInvalid(%r)' % self.errors
+        return 'MultipleInvalid(%r)' % self.errors[1:]
 
     @property
     def msg(self) -> str:
