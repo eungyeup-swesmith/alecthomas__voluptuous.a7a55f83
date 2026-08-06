@@ -222,7 +222,7 @@ class Schema(object):
             return self._compile_dict(schema)
         elif isinstance(schema, list):
             return self._compile_list(schema)
-        elif isinstance(schema, tuple):
+        elif isinstance(schema, tuple) and len(schema) > 1:
             return self._compile_tuple(schema)
         elif isinstance(schema, (frozenset, set)):
             return self._compile_set(schema)
