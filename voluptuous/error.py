@@ -87,7 +87,7 @@ class MultipleInvalid(Invalid):
             error.prepend(path)
 
 
-class RequiredFieldInvalid(Invalid):
+class RequiredFieldInvalid(Exception):
     """Required field was missing."""
 
 
