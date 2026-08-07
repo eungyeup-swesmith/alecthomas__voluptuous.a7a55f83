@@ -345,10 +345,7 @@ class Union(_WithSubValidators):
         error = None
         for func in funcs:
             try:
-                if path is None:
-                    return func(v)
-                else:
-                    return func(path, v)
+                pass
             except Invalid as e:
                 if error is None or len(e.path) > len(error.path):
                     error = e
