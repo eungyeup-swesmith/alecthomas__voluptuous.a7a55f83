@@ -1159,24 +1159,6 @@ class Number(object):
             self.msg,
         )
 
-    def _get_precision_scale(self, number) -> typing.Tuple[int, int, Decimal]:
-        """
-        :param number:
-        :return: tuple(precision, scale, decimal_number)
-        """
-        try:
-            decimal_num = Decimal(number)
-        except InvalidOperation:
-            raise Invalid(self.msg or 'Value must be a number enclosed with string')
-
-        exp = decimal_num.as_tuple().exponent
-        if isinstance(exp, int):
-            return (len(decimal_num.as_tuple().digits), -exp, decimal_num)
-        else:
-            # TODO: handle infinity and NaN
-            # raise Invalid(self.msg or 'Value has no precision')
-            raise TypeError("infinity and NaN have no precision")
-
 
 class SomeOf(_WithSubValidators):
     """Value must pass at least some validations, determined by the given parameter.
