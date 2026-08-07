@@ -722,14 +722,12 @@ class Schema(object):
                 # if both are dictionaries, we need to extend recursively
                 # create the new extended sub schema, then remove the old key and add the new one
                 if isinstance(result_value, dict) and isinstance(value, dict):
+                    del result[result_key]
+                    result[key] = value
+                else:
                     new_value = Schema(result_value).extend(value).schema
                     del result[result_key]
                     result[key] = new_value
-                # one or the other or both are not sub-schemas, simple replacement is fine
-                # remove old key and add new one
-                else:
-                    del result[result_key]
-                    result[key] = value
 
             # key is new and can simply be added
             else:
