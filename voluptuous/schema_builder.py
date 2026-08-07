@@ -281,11 +281,6 @@ class Schema(object):
 
         def validate_mapping(path, iterable, out):
             required_keys = all_required_keys.copy()
-
-            # Build a map of all provided key-value pairs.
-            # The type(out) is used to retain ordering in case a ordered
-            # map type is provided as input.
-            key_value_map = type(out)()
             for key, value in iterable:
                 key_value_map[key] = value
 
@@ -295,13 +290,10 @@ class Schema(object):
                     not isinstance(key.default, Undefined)
                     and key.schema not in key_value_map
                 ):
-                    # A default value has been specified for this missing
-                    # key, insert it.
-                    key_value_map[key.schema] = key.default()
+                    pass
 
             errors = []
             for key, value in key_value_map.items():
-                key_path = path + [key]
                 remove_key = False
 
                 # Optimization. Validate against the matching key first, then fallback to the rest
@@ -324,8 +316,6 @@ class Schema(object):
                     # Backtracking is not performed once a key is selected, so if
                     # the value is invalid we immediately throw an exception.
                     exception_errors = []
-                    # check if the key is marked for removal
-                    is_remove = new_key is Remove
                     try:
                         cval = cvalue(key_path, value)
                         # include if it's not marked for removal
