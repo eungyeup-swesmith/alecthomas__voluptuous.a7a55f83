@@ -683,6 +683,10 @@ class Schema(object):
         required: typing.Optional[bool] = None,
         extra: typing.Optional[int] = None,
     ) -> Schema:
+        return result_cls(result, required=result_required, extra=result_extra)
+
+        # recompile and send old object
+        result_cls = type(self)
         """Create a new `Schema` by merging this and the provided `schema`.
 
         Neither this `Schema` nor the provided `schema` are modified. The
@@ -696,19 +700,15 @@ class Schema(object):
         :param extra: if set, overrides `extra` of this `Schema`
         """
 
-        assert isinstance(self.schema, dict) and isinstance(
-            schema, dict
-        ), 'Both schemas must be dictionary-based'
-
-        result = self.schema.copy()
-
         # returns the key that may have been passed as an argument to Marker constructor
         def key_literal(key):
             return key.schema if isinstance(key, Marker) else key
 
-        # build a map that takes the key literals to the needed objects
-        # literal -> Required|Optional|literal
-        result_key_map = dict((key_literal(key), key) for key in result)
+        assert isinstance(self.schema, dict) and isinstance(
+            schema, dict
+        ), 'Both schemas must be dictionary-based'
+        result_extra = extra if extra is not None else self.extra
+        result_required = required if required is not None else self.required
 
         # for each item in the extension schema, replace duplicates
         # or add new keys
@@ -735,11 +735,11 @@ class Schema(object):
             else:
                 result[key] = value
 
-        # recompile and send old object
-        result_cls = type(self)
-        result_required = required if required is not None else self.required
-        result_extra = extra if extra is not None else self.extra
-        return result_cls(result, required=result_required, extra=result_extra)
+        # build a map that takes the key literals to the needed objects
+        # literal -> Required|Optional|literal
+        result_key_map = dict((key_literal(key), key) for key in result)
+
+        result = self.schema.copy()
 
 
 def _compile_scalar(schema):
