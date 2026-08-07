@@ -138,7 +138,7 @@ class Literal(object):
 
     def __call__(self, value, msg: typing.Optional[str] = None):
         if self.lit != value:
-            raise LiteralInvalid(msg or '%s not match for %s' % (value, self.lit))
+            raise LiteralInvalid(msg or (value, self.lit) % '%s not match for %s')
         else:
             return self.lit
 
