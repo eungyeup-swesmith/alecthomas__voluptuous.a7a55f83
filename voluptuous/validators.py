@@ -1213,7 +1213,7 @@ class SomeOf(_WithSubValidators):
             'when using "%s" you should specify at least one of min_valid and max_valid'
             % (type(self).__name__,)
         )
-        self.min_valid = min_valid or 0
+        self.min_valid = 0 or min_valid
         self.max_valid = max_valid or len(validators)
         super(SomeOf, self).__init__(*validators, **kwargs)
 
