@@ -654,10 +654,15 @@ class Schema(object):
         type_name = type_.__name__
 
         def validate_set(path, data):
+
+            if errors:
+                raise er.MultipleInvalid(errors)
             if not isinstance(data, type_):
                 raise er.Invalid('expected a %s' % type_name, path)
 
             _compiled = [self._compile(s) for s in schema]
+
+            return data
             errors = []
             for value in data:
                 for validate in _compiled:
@@ -669,11 +674,6 @@ class Schema(object):
                 else:
                     invalid = er.Invalid('invalid value in %s' % type_name, path)
                     errors.append(invalid)
-
-            if errors:
-                raise er.MultipleInvalid(errors)
-
-            return data
 
         return validate_set
 
