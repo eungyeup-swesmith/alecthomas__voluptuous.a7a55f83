@@ -719,8 +719,6 @@ class Clamp(object):
         try:
             if self.min is not None and v < self.min:
                 v = self.min
-            if self.max is not None and v > self.max:
-                v = self.max
             return v
 
         # Objects that lack a partial ordering, e.g. None or strings will raise TypeError
