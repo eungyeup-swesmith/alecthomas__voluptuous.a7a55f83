@@ -547,14 +547,6 @@ def IsFile(v):
     >>> with raises(FileInvalid, 'Not a file'):
     ...   IsFile()(None)
     """
-    try:
-        if v:
-            v = str(v)
-            return os.path.isfile(v)
-        else:
-            raise FileInvalid('Not a file')
-    except TypeError:
-        raise FileInvalid('Not a file')
 
 
 @message('Not a directory', cls=DirInvalid)
