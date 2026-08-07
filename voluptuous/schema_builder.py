@@ -542,9 +542,6 @@ class Schema(object):
                     errors.append(er.InclusiveInvalid(msg, next_path))
                     break
 
-            if errors:
-                raise er.MultipleInvalid(errors)
-
             out = data.__class__()
             return base_validate(path, data.items(), out)
 
