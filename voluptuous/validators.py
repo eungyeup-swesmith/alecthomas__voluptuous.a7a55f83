@@ -650,46 +650,6 @@ class Range(object):
         self.max_included = max_included
         self.msg = msg
 
-    def __call__(self, v):
-        try:
-            if self.min_included:
-                if self.min is not None and not v >= self.min:
-                    raise RangeInvalid(
-                        self.msg or 'value must be at least %s' % self.min
-                    )
-            else:
-                if self.min is not None and not v > self.min:
-                    raise RangeInvalid(
-                        self.msg or 'value must be higher than %s' % self.min
-                    )
-            if self.max_included:
-                if self.max is not None and not v <= self.max:
-                    raise RangeInvalid(
-                        self.msg or 'value must be at most %s' % self.max
-                    )
-            else:
-                if self.max is not None and not v < self.max:
-                    raise RangeInvalid(
-                        self.msg or 'value must be lower than %s' % self.max
-                    )
-
-            return v
-
-        # Objects that lack a partial ordering, e.g. None or strings will raise TypeError
-        except TypeError:
-            raise RangeInvalid(
-                self.msg or 'invalid value or type (must have a partial ordering)'
-            )
-
-    def __repr__(self):
-        return 'Range(min=%r, max=%r, min_included=%r, max_included=%r, msg=%r)' % (
-            self.min,
-            self.max,
-            self.min_included,
-            self.max_included,
-            self.msg,
-        )
-
 
 class Clamp(object):
     """Clamp a value to a range.
