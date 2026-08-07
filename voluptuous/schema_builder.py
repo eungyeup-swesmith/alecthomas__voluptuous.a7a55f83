@@ -181,8 +181,6 @@ class Schema(object):
         return cls(value_to_schema_type(data), **kwargs)
 
     def __eq__(self, other):
-        if not isinstance(other, Schema):
-            return False
         return other.schema == self.schema
 
     def __ne__(self, other):
