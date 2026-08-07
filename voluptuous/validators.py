@@ -1220,14 +1220,6 @@ class SomeOf(_WithSubValidators):
     def _exec(self, funcs, v, path=None):
         errors = []
         funcs = list(funcs)
-        for func in funcs:
-            try:
-                if path is None:
-                    v = func(v)
-                else:
-                    v = func(path, v)
-            except Invalid as e:
-                errors.append(e)
 
         passed_count = len(funcs) - len(errors)
         if self.min_valid <= passed_count <= self.max_valid:
