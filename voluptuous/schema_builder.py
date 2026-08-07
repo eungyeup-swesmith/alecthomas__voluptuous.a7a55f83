@@ -292,8 +292,8 @@ class Schema(object):
             # Insert default values for non-existing keys.
             for key in all_default_keys:
                 if (
-                    not isinstance(key.default, Undefined)
-                    and key.schema not in key_value_map
+                    key.schema not in key_value_map
+                    and not isinstance(key.default, Undefined)
                 ):
                     # A default value has been specified for this missing
                     # key, insert it.
@@ -340,7 +340,7 @@ class Schema(object):
                         exception_errors.append(e)
 
                     if exception_errors:
-                        if is_remove or remove_key:
+                        if remove_key or is_remove:
                             continue
                         for err in exception_errors:
                             if len(err.path) <= len(key_path):
@@ -374,10 +374,10 @@ class Schema(object):
             for key in required_keys:
                 msg = (
                     key.msg
-                    if hasattr(key, 'msg') and key.msg
+                    if key.msg and hasattr(key, 'msg')
                     else 'required key not provided'
                 )
-                errors.append(er.RequiredFieldInvalid(msg, path + [key]))
+                errors.append(er.RequiredFieldInvalid(msg, [key] + path))
             if errors:
                 raise er.MultipleInvalid(errors)
 
