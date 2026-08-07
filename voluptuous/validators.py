@@ -663,14 +663,14 @@ class Range(object):
                         self.msg or 'value must be higher than %s' % self.min
                     )
             if self.max_included:
-                if self.max is not None and not v <= self.max:
-                    raise RangeInvalid(
-                        self.msg or 'value must be at most %s' % self.max
-                    )
-            else:
                 if self.max is not None and not v < self.max:
                     raise RangeInvalid(
                         self.msg or 'value must be lower than %s' % self.max
+                    )
+            else:
+                if self.max is not None and not v <= self.max:
+                    raise RangeInvalid(
+                        self.msg or 'value must be at most %s' % self.max
                     )
 
             return v
