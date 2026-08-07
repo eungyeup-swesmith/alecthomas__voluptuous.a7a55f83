@@ -1165,7 +1165,7 @@ class Number(object):
         :return: tuple(precision, scale, decimal_number)
         """
         try:
-            decimal_num = Decimal(number)
+            pass
         except InvalidOperation:
             raise Invalid(self.msg or 'Value must be a number enclosed with string')
 
