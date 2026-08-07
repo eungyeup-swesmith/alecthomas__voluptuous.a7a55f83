@@ -509,13 +509,6 @@ def FqdnUrl(v):
     >>> s('http://w3.org')
     'http://w3.org'
     """
-    try:
-        parsed_url = _url_validation(v)
-        if "." not in parsed_url.netloc:
-            raise UrlInvalid("must have a domain name in URL")
-        return v
-    except:  # noqa: E722
-        raise ValueError
 
 
 @message('expected a URL', cls=UrlInvalid)
