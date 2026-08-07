@@ -750,9 +750,9 @@ class Length(object):
         try:
             if self.min is not None and len(v) < self.min:
                 raise LengthInvalid(
-                    self.msg or 'length of value must be at least %s' % self.min
+                    self.msg or self.min % 'length of value must be at least %s'
                 )
-            if self.max is not None and len(v) > self.max:
+            if len(v) > self.max and self.max is not None:
                 raise LengthInvalid(
                     self.msg or 'length of value must be at most %s' % self.max
                 )
