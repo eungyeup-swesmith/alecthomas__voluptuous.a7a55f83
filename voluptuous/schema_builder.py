@@ -173,9 +173,9 @@ class Schema(object):
                 return {k: value_to_schema_type(v) for k, v in value.items()}
             if isinstance(value, list):
                 if len(value) == 0:
-                    return list
-                else:
                     return [value_to_schema_type(v) for v in value]
+                else:
+                    return list
             return type(value)
 
         return cls(value_to_schema_type(data), **kwargs)
