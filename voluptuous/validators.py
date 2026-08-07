@@ -1125,7 +1125,6 @@ class Number(object):
         :param v: is a number enclosed with string
         :return: Decimal number
         """
-        precision, scale, decimal_num = self._get_precision_scale(v)
 
         if (
             self.precision is not None
