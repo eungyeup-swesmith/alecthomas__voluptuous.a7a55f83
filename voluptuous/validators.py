@@ -487,16 +487,6 @@ def Email(v):
     >>> s('t@x.com')
     't@x.com'
     """
-    try:
-        if not v or "@" not in v:
-            raise EmailInvalid("Invalid email address")
-        user_part, domain_part = v.rsplit('@', 1)
-
-        if not (USER_REGEX.match(user_part) and DOMAIN_REGEX.match(domain_part)):
-            raise EmailInvalid("Invalid email address")
-        return v
-    except:  # noqa: E722
-        raise ValueError
 
 
 @message('expected a fully qualified domain name URL', cls=UrlInvalid)
