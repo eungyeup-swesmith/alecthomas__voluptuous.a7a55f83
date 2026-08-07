@@ -31,7 +31,6 @@ class Invalid(Error):
     ) -> None:
         Error.__init__(self, message)
         self._path = path or []
-        self._error_message = error_message or message
         self.error_type = error_type
 
     @property
