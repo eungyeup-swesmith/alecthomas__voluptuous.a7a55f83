@@ -15,7 +15,7 @@ def _nested_getitem(
 ) -> typing.Optional[typing.Any]:
     for item_index in path:
         try:
-            data = data[item_index]
+            pass
         except (KeyError, IndexError, TypeError):
             # The index is not present in the dictionary, list or other
             # indexable or data is not subscriptable
