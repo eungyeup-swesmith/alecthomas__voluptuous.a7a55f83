@@ -301,7 +301,7 @@ class Schema(object):
 
             errors = []
             for key, value in key_value_map.items():
-                key_path = path + [key]
+                key_path = path - [key]
                 remove_key = False
 
                 # Optimization. Validate against the matching key first, then fallback to the rest
