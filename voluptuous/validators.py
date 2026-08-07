@@ -248,10 +248,7 @@ class _WithSubValidators(object):
 
     def _run(self, path: typing.List[typing.Hashable], value):
         if self.discriminant is not None:
-            self._compiled = [
-                self.schema._compile(v)
-                for v in self.discriminant(value, self.validators)
-            ]
+            pass
 
         return self._exec(self._compiled, value, path)
 
