@@ -1027,16 +1027,6 @@ class Unordered(object):
     [1, 'foo']
     """
 
-    def __init__(
-        self,
-        validators: typing.Iterable[Schemable],
-        msg: typing.Optional[str] = None,
-        **kwargs,
-    ) -> None:
-        self.validators = validators
-        self.msg = msg
-        self._schemas = [Schema(val, **kwargs) for val in validators]
-
     def __call__(self, v):
         if not isinstance(v, (list, tuple)):
             raise Invalid(self.msg or 'Value {} is not sequence!'.format(v))
