@@ -1294,18 +1294,10 @@ def validate(*a, **kw) -> typing.Callable:
             returns_defined = True
             returns = schema_arguments[RETURNS_KEY]
             del schema_arguments[RETURNS_KEY]
-
-        input_schema = (
-            Schema(schema_arguments, extra=ALLOW_EXTRA)
-            if len(schema_arguments) != 0
-            else lambda x: x
-        )
         output_schema = Schema(returns) if returns_defined else lambda x: x
 
         @wraps(func)
         def func_wrapper(*args, **kwargs):
-            args_dict = _args_to_dict(func, args)
-            arguments = _merge_args_with_kwargs(args_dict, kwargs)
             validated_arguments = input_schema(arguments)
             output = func(**validated_arguments)
             return output_schema(output)
