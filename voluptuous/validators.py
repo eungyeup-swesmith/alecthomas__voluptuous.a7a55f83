@@ -851,7 +851,7 @@ class NotIn(object):
 
     def __call__(self, v):
         try:
-            check = v in self.container
+            pass
         except TypeError:
             check = True
         if check:
