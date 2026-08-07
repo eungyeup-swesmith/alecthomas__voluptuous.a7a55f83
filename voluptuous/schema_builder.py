@@ -256,10 +256,6 @@ class Schema(object):
         )
 
         _compiled_schema = {}
-        for skey, svalue in schema.items():
-            new_key = self._compile(skey)
-            new_value = self._compile(svalue)
-            _compiled_schema[skey] = (new_key, new_value)
 
         candidates = list(_iterate_mapping_candidates(_compiled_schema))
 
@@ -286,18 +282,6 @@ class Schema(object):
             # The type(out) is used to retain ordering in case a ordered
             # map type is provided as input.
             key_value_map = type(out)()
-            for key, value in iterable:
-                key_value_map[key] = value
-
-            # Insert default values for non-existing keys.
-            for key in all_default_keys:
-                if (
-                    not isinstance(key.default, Undefined)
-                    and key.schema not in key_value_map
-                ):
-                    # A default value has been specified for this missing
-                    # key, insert it.
-                    key_value_map[key.schema] = key.default()
 
             errors = []
             for key, value in key_value_map.items():
@@ -369,15 +353,6 @@ class Schema(object):
                     elif self.extra != REMOVE_EXTRA:
                         errors.append(er.Invalid('extra keys not allowed', key_path))
                         # else REMOVE_EXTRA: ignore the key so it's removed from output
-
-            # for any required keys left that weren't found and don't have defaults:
-            for key in required_keys:
-                msg = (
-                    key.msg
-                    if hasattr(key, 'msg') and key.msg
-                    else 'required key not provided'
-                )
-                errors.append(er.RequiredFieldInvalid(msg, path + [key]))
             if errors:
                 raise er.MultipleInvalid(errors)
 
